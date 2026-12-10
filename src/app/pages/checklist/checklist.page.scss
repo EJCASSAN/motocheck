@@ -46,12 +46,34 @@
   gap: 10px;
 }
 
+.proposito {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 22px;
+    color: var(--mc-text-2);
+  }
+  h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--mc-muted);
+  }
+}
+
 .punto {
-  min-height: 64px;
-  padding: 10px 10px 10px 12px;
+  padding: 10px 12px 12px;
   border-radius: 14px;
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 10px;
 
   &.falla {
@@ -73,10 +95,67 @@
   font-weight: 600;
 }
 
+.cabecera {
+  min-height: 48px;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+
+  .chevron {
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--mc-subtle);
+    transition: transform 150ms ease-out;
+  }
+  &[aria-expanded='true'] .chevron {
+    transform: rotate(180deg);
+  }
+}
+
+.guia {
+  padding: 2px 2px 0 50px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--mc-text-2);
+
+  h3 {
+    margin: 0 0 4px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mc-text);
+  }
+  ol {
+    margin: 0 0 10px;
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  p {
+    margin: 0;
+  }
+}
+
+.marcas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
 .marca {
-  width: 44px;
-  height: 44px;
-  flex-shrink: 0;
+  min-height: 44px;
+  gap: 6px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
   padding: 0;
   border-radius: 12px;
   border: 1px solid var(--mc-border-strong);
@@ -85,8 +164,11 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 22px;
   cursor: pointer;
+
+  ion-icon {
+    font-size: 20px;
+  }
 
   &.ok.on {
     border-color: var(--mc-success);
@@ -136,5 +218,11 @@
     ion-icon {
       color: var(--mc-success);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cabecera .chevron {
+    transition: none;
   }
 }

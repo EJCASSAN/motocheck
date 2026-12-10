@@ -91,27 +91,54 @@
       "llantas": {
         "nombre": "Neumáticos",
         "ayuda": "Presión y desgaste",
-        "recomendacion": "Calibra la presión según el manual y cambia la llanta si el labrado está por debajo del testigo."
+        "recomendacion": "Calibra la presión según el manual y cambia la llanta si el labrado está por debajo del testigo.",
+        "pasos": {
+          "p1": "Mira toda la banda: sin cortes, bultos ni objetos clavados.",
+          "p2": "Busca el testigo de desgaste (la marca dentro del labrado).",
+          "p3": "Con la llanta fría, mide la presión con un medidor."
+        },
+        "bienSi": "No hay daños, el labrado está por encima del testigo y la presión es la del manual."
       },
       "aceite": {
         "nombre": "Nivel de aceite",
         "ayuda": "Entre mín. y máx.",
-        "recomendacion": "Completa el nivel con el aceite recomendado y revisa que no haya fugas antes de salir."
+        "recomendacion": "Completa el nivel con el aceite recomendado y revisa que no haya fugas antes de salir.",
+        "pasos": {
+          "p1": "Pon la moto derecha en piso plano, con el motor apagado unos minutos.",
+          "p2": "Mira la mirilla o saca la varilla y límpiala para leer bien."
+        },
+        "bienSi": "El nivel está entre MIN y MAX y no hay manchas de aceite debajo de la moto."
       },
       "cadena": {
         "nombre": "Tensión de cadena",
         "ayuda": "Holgura 2–3 cm",
-        "recomendacion": "Ajusta y lubrica la cadena dejando entre 2 y 3 cm de juego libre."
+        "recomendacion": "Ajusta y lubrica la cadena dejando entre 2 y 3 cm de juego libre.",
+        "pasos": {
+          "p1": "Con la moto en neutro, sube y baja la cadena en el centro del tramo de abajo.",
+          "p2": "Mírala de cerca: debe verse lubricada, sin óxido ni eslabones duros."
+        },
+        "bienSi": "El juego está entre 2 y 3 cm (o lo que diga el manual) y la cadena se ve lubricada."
       },
       "frenos": {
         "nombre": "Líquido de frenos",
         "ayuda": "Nivel y color",
-        "recomendacion": "No ruedes hasta revisar el nivel del líquido y el grosor de las pastillas."
+        "recomendacion": "No ruedes hasta revisar el nivel del líquido y el grosor de las pastillas.",
+        "pasos": {
+          "p1": "Mira el depósito del líquido en el manubrio y el del pedal.",
+          "p2": "Aprieta la palanca y pisa el pedal."
+        },
+        "bienSi": "El nivel está sobre MIN, el líquido es claro (no café oscuro) y la palanca y el pedal se sienten firmes."
       },
       "luces": {
         "nombre": "Luces",
         "ayuda": "Altas, bajas, stop, direccionales",
-        "recomendacion": "Cambia el bombillo o fusible dañado: rodar sin luces es peligroso y genera multa."
+        "recomendacion": "Cambia el bombillo o fusible dañado: rodar sin luces es peligroso y genera multa.",
+        "pasos": {
+          "p1": "Enciende la moto.",
+          "p2": "Prueba altas, bajas y las direccionales de ambos lados.",
+          "p3": "Aprieta la palanca y el pedal de freno y mira que encienda el stop (ayúdate con el reflejo en una pared)."
+        },
+        "bienSi": "Todas las luces encienden y las direccionales titilan."
       }
     },
     "titulo": "Pre-ruta",
@@ -119,8 +146,8 @@
     "reiniciar": "Reiniciar",
     "progreso": "Progreso",
     "revisados": "{{n}} de {{total}} revisados",
-    "aprobadoAria": "{{nombre}}: aprobado",
-    "noAprobadoAria": "{{nombre}}: no aprobado",
+    "aprobadoAria": "{{nombre}}: bien",
+    "noAprobadoAria": "{{nombre}}: falla",
     "noSeguro": "No es seguro rodar todavía",
     "revisaLista": "Revisa: {{lista}}",
     "lista": "Lista para rodar",
@@ -133,7 +160,15 @@
       "uno": "Revisa el punto pendiente antes de finalizar.",
       "varios": "Revisa los {{n}} puntos pendientes antes de finalizar."
     },
-    "finalizar": "Finalizar verificación"
+    "finalizar": "Finalizar verificación",
+    "proposito": {
+      "titulo": "¿Para qué sirve?",
+      "texto": "Es una revisión rápida antes de salir, de unos 2 minutos: mira, toca y prueba cada punto. Si algo falla, no salgas hasta arreglarlo. No reemplaza el mantenimiento por kilómetros que ves en Inicio."
+    },
+    "comoRevisar": "Cómo revisarlo",
+    "bienSi": "Está bien si…",
+    "falla": "Falla",
+    "bien": "Bien"
   },
   "avisos": {
     "tituloVencido": "{{nombre}}: vencido",

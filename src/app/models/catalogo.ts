@@ -32,6 +32,15 @@ export function consejosServicio(tipo: TipoServicioPeriodico): string[] {
   return ['c1', 'c2', 'c3'].map((c) => t(`servicio.${tipo}.consejos.${c}`));
 }
 
+const PASOS_PUNTO: Record<PuntoChecklist, number> = { llantas: 3, aceite: 2, cadena: 2, frenos: 2, luces: 3 };
+
+export function guiaPunto(id: PuntoChecklist): { pasos: string[]; bienSi: string } {
+  return {
+    pasos: Array.from({ length: PASOS_PUNTO[id] }, (_, i) => t(`checklist.puntos.${id}.pasos.p${i + 1}`)),
+    bienSi: t(`checklist.puntos.${id}.bienSi`),
+  };
+}
+
 export function textoPunto(id: PuntoChecklist, campo: 'nombre' | 'ayuda' | 'recomendacion'): string {
   return t(`checklist.puntos.${id}.${campo}`);
 }

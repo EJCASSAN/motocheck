@@ -13,6 +13,14 @@
       </div>
     </header>
 
+    <section class="mc-card proposito" aria-labelledby="proposito-title">
+      <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+      <div>
+        <h2 id="proposito-title">{{ 'checklist.proposito.titulo' | transloco }}</h2>
+        <p>{{ 'checklist.proposito.texto' | transloco }}</p>
+      </div>
+    </section>
+
     <section class="mc-card progreso" [attr.aria-label]="'checklist.progreso' | transloco">
       <div class="mc-row-between">
         <span class="texto">{{ 'checklist.revisados' | transloco: { n: revisados(), total: items.length } }}</span>
@@ -24,31 +32,56 @@
     <ul class="puntos">
       @for (it of puntos(); track it.id) {
       <li class="mc-card punto" [class.falla]="resultados()[it.id] === 'no_aprobado'">
-        <div class="mc-tile-icon"><ion-icon [name]="it.icono" aria-hidden="true"></ion-icon></div>
-        <div class="info">
-          <span class="nombre">{{ it.nombre }}</span>
-          <span class="mc-muted">{{ it.ayuda }}</span>
+        <button
+          type="button"
+          class="cabecera"
+          [attr.aria-expanded]="abiertos().has(it.id)"
+          [attr.aria-controls]="'guia-' + it.id"
+          (click)="alternarGuia(it.id)"
+        >
+          <div class="mc-tile-icon"><ion-icon [name]="it.icono" aria-hidden="true"></ion-icon></div>
+          <div class="info">
+            <span class="nombre">{{ it.nombre }}</span>
+            <span class="mc-muted">{{ it.ayuda }}</span>
+          </div>
+          <ion-icon class="chevron" name="chevron-down-outline" aria-hidden="true"></ion-icon>
+        </button>
+        @if (abiertos().has(it.id)) {
+        <div class="guia" [id]="'guia-' + it.id">
+          <h3>{{ 'checklist.comoRevisar' | transloco }}</h3>
+          <ol>
+            @for (paso of it.guia.pasos; track $index) {
+            <li>{{ paso }}</li>
+            }
+          </ol>
+          <h3>{{ 'checklist.bienSi' | transloco }}</h3>
+          <p>{{ it.guia.bienSi }}</p>
         </div>
-        <button
-          type="button"
-          class="marca fail"
-          [class.on]="resultados()[it.id] === 'no_aprobado'"
-          [attr.aria-pressed]="resultados()[it.id] === 'no_aprobado'"
-          [attr.aria-label]="'checklist.noAprobadoAria' | transloco: { nombre: it.nombre }"
-          (click)="marcar(it.id, 'no_aprobado')"
-        >
-          <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-        </button>
-        <button
-          type="button"
-          class="marca ok"
-          [class.on]="resultados()[it.id] === 'aprobado'"
-          [attr.aria-pressed]="resultados()[it.id] === 'aprobado'"
-          [attr.aria-label]="'checklist.aprobadoAria' | transloco: { nombre: it.nombre }"
-          (click)="marcar(it.id, 'aprobado')"
-        >
-          <ion-icon name="checkmark-outline" aria-hidden="true"></ion-icon>
-        </button>
+        }
+        <div class="marcas">
+          <button
+            type="button"
+            class="marca fail"
+            [class.on]="resultados()[it.id] === 'no_aprobado'"
+            [attr.aria-pressed]="resultados()[it.id] === 'no_aprobado'"
+            [attr.aria-label]="'checklist.noAprobadoAria' | transloco: { nombre: it.nombre }"
+            (click)="marcar(it.id, 'no_aprobado')"
+          >
+            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
+            {{ 'checklist.falla' | transloco }}
+          </button>
+          <button
+            type="button"
+            class="marca ok"
+            [class.on]="resultados()[it.id] === 'aprobado'"
+            [attr.aria-pressed]="resultados()[it.id] === 'aprobado'"
+            [attr.aria-label]="'checklist.aprobadoAria' | transloco: { nombre: it.nombre }"
+            (click)="marcar(it.id, 'aprobado')"
+          >
+            <ion-icon name="checkmark-outline" aria-hidden="true"></ion-icon>
+            {{ 'checklist.bien' | transloco }}
+          </button>
+        </div>
       </li>
       }
     </ul>

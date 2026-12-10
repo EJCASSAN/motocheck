@@ -91,27 +91,54 @@
       "llantas": {
         "nombre": "Tires",
         "ayuda": "Pressure and wear",
-        "recomendacion": "Set the pressure from the manual and replace the tire if the tread is below the wear mark."
+        "recomendacion": "Set the pressure from the manual and replace the tire if the tread is below the wear mark.",
+        "pasos": {
+          "p1": "Look over the whole tread: no cuts, bulges or anything stuck in it.",
+          "p2": "Find the wear indicator (the small bar inside the tread grooves).",
+          "p3": "With the tires cold, check the pressure with a gauge."
+        },
+        "bienSi": "No damage, the tread sits above the wear bar, and the pressure matches your manual."
       },
       "aceite": {
         "nombre": "Oil level",
         "ayuda": "Between min. and max.",
-        "recomendacion": "Top up with the recommended oil and check for leaks before you ride."
+        "recomendacion": "Top up with the recommended oil and check for leaks before you ride.",
+        "pasos": {
+          "p1": "Stand the bike upright on level ground with the engine off for a few minutes.",
+          "p2": "Read the sight glass, or pull the dipstick and wipe it for a clean reading."
+        },
+        "bienSi": "The level is between MIN and MAX and there are no oil spots under the bike."
       },
       "cadena": {
         "nombre": "Chain tension",
         "ayuda": "2–3 cm of slack",
-        "recomendacion": "Adjust and lube the chain, leaving 2 to 3 cm of free play."
+        "recomendacion": "Adjust and lube the chain, leaving 2 to 3 cm of free play.",
+        "pasos": {
+          "p1": "With the bike in neutral, push the chain up and down at the middle of the lower run.",
+          "p2": "Take a close look: it should look lubed, with no rust or stiff links."
+        },
+        "bienSi": "Slack is 2 to 3 cm (or what your manual says) and the chain looks lubed."
       },
       "frenos": {
         "nombre": "Brake fluid",
         "ayuda": "Level and color",
-        "recomendacion": "Don't ride until you've checked the fluid level and pad thickness."
+        "recomendacion": "Don't ride until you've checked the fluid level and pad thickness.",
+        "pasos": {
+          "p1": "Check the fluid reservoir on the handlebar and the one by the pedal.",
+          "p2": "Squeeze the lever and press the pedal."
+        },
+        "bienSi": "The level is above MIN, the fluid is clear (not dark brown), and the lever and pedal feel firm."
       },
       "luces": {
         "nombre": "Lights",
         "ayuda": "High, low, brake light, turn signals",
-        "recomendacion": "Replace the broken bulb or fuse: riding without lights is dangerous and gets you fined."
+        "recomendacion": "Replace the broken bulb or fuse: riding without lights is dangerous and gets you fined.",
+        "pasos": {
+          "p1": "Start the bike.",
+          "p2": "Try high beam, low beam and both turn signals.",
+          "p3": "Squeeze the brake lever and press the pedal, and check the brake light comes on (a wall reflection helps)."
+        },
+        "bienSi": "Every light works and the turn signals blink."
       }
     },
     "titulo": "Pre-ride",
@@ -119,8 +146,8 @@
     "reiniciar": "Reset",
     "progreso": "Progress",
     "revisados": "{{n}} of {{total}} checked",
-    "aprobadoAria": "{{nombre}}: passed",
-    "noAprobadoAria": "{{nombre}}: failed",
+    "aprobadoAria": "{{nombre}}: pass",
+    "noAprobadoAria": "{{nombre}}: fail",
     "noSeguro": "Not safe to ride yet",
     "revisaLista": "Check: {{lista}}",
     "lista": "Ready to ride",
@@ -133,7 +160,15 @@
       "uno": "Check the pending point before finishing.",
       "varios": "Check the {{n}} pending points before finishing."
     },
-    "finalizar": "Finish check"
+    "finalizar": "Finish check",
+    "proposito": {
+      "titulo": "What is this for?",
+      "texto": "A quick check before you ride, about 2 minutes: look, touch and test each point. If something fails, don't ride until it's fixed. It doesn't replace the km-based maintenance on Home."
+    },
+    "comoRevisar": "How to check it",
+    "bienSi": "It's fine if…",
+    "falla": "Fail",
+    "bien": "Pass"
   },
   "avisos": {
     "tituloVencido": "{{nombre}}: overdue",

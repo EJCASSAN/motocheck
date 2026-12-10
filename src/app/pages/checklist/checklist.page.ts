@@ -4,7 +4,7 @@ import { IonContent, IonIcon } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { tPlural } from '../../i18n/idioma';
-import { CHECKLIST, textoPunto } from '../../models/catalogo';
+import { CHECKLIST, guiaPunto, textoPunto } from '../../models/catalogo';
 import type { PuntoChecklist, ResultadoPunto } from '../../models/motocheck.models';
 import { StorageService } from '../../services/storage.service';
 import { UiService } from '../../services/ui.service';
@@ -26,8 +26,14 @@ export class ChecklistPage {
 
   readonly items = CHECKLIST;
   readonly puntos = computed(() =>
-    CHECKLIST.map((it) => ({ ...it, nombre: textoPunto(it.id, 'nombre'), ayuda: textoPunto(it.id, 'ayuda') })),
+    CHECKLIST.map((it) => ({
+      ...it,
+      nombre: textoPunto(it.id, 'nombre'),
+      ayuda: textoPunto(it.id, 'ayuda'),
+      guia: guiaPunto(it.id),
+    })),
   );
+  readonly abiertos = signal<ReadonlySet<PuntoChecklist>>(new Set());
   readonly faltan = computed(() => tPlural(this.pendientes(), 'checklist.faltan'));
   readonly resultados = signal<Resultados>({ ...VACIO });
 
@@ -46,8 +52,17 @@ export class ChecklistPage {
     this.resultados.update((r) => ({ ...r, [id]: r[id] === valor ? null : valor }));
   }
 
+  alternarGuia(id: PuntoChecklist): void {
+    this.abiertos.update((actual) => {
+      const nuevo = new Set(actual);
+      if (!nuevo.delete(id)) nuevo.add(id);
+      return nuevo;
+    });
+  }
+
   reiniciar(): void {
     this.resultados.set({ ...VACIO });
+    this.abiertos.set(new Set());
   }
 
   async finalizar(): Promise<void> {
