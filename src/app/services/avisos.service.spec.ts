@@ -10,6 +10,8 @@ const vencido: AlertaMantenimiento = {
   kmRestantes: -120,
   porcentajeUso: 104,
   estado: 'vencido',
+  kmBase: 31130,
+  fechaUltimoServicio: '2026-09-12',
 };
 
 describe('textoAviso', () => {

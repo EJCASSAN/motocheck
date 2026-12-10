@@ -29,27 +29,57 @@
   "servicio": {
     "aceite": {
       "nombre": "Aceite de motor",
-      "corto": "Aceite"
+      "corto": "Aceite",
+      "consejos": {
+        "c1": "Revisa el nivel con la moto derecha y el motor frío; debe quedar entre MIN y MAX.",
+        "c2": "Usa la viscosidad y la especificación que indica el manual.",
+        "c3": "Pregunta si toca cambiar el filtro de aceite; muchos manuales lo piden en cada cambio o cada dos."
+      }
     },
     "cadena": {
       "nombre": "Tensión de cadena",
-      "corto": "Cadena"
+      "corto": "Cadena",
+      "consejos": {
+        "c1": "Mide la holgura en el centro del tramo de abajo; el rango correcto está en el manual.",
+        "c2": "Limpia y lubrica la cadena cada 500 a 700 km y después de rodar con lluvia.",
+        "c3": "Si ves eslabones rígidos o dientes en punta, revisa todo el kit de arrastre."
+      }
     },
     "frenos": {
       "nombre": "Pastillas de freno",
-      "corto": "Frenos"
+      "corto": "Frenos",
+      "consejos": {
+        "c1": "Cambia las pastillas si les queda menos de 2 mm de material.",
+        "c2": "Si la palanca o el pedal se sienten esponjosos, revisa el líquido de frenos.",
+        "c3": "Las pastillas nuevas necesitan unos 200 km de asentamiento: frena suave al principio."
+      }
     },
     "filtros": {
       "nombre": "Filtro de aire",
-      "corto": "Filtros"
+      "corto": "Filtros",
+      "consejos": {
+        "c1": "Con mucho polvo o mucha ciudad, revísalo antes de tiempo.",
+        "c2": "Un filtro sucio sube el consumo y le quita fuerza al motor.",
+        "c3": "Si es de espuma se lava y se aceita; si es de papel, se cambia."
+      }
     },
     "bujias": {
       "nombre": "Bujías",
-      "corto": "Bujías"
+      "corto": "Bujías",
+      "consejos": {
+        "c1": "Cámbiala con el motor frío y aprieta con el torque del manual.",
+        "c2": "Usa la referencia exacta del manual (rango térmico y calibración).",
+        "c3": "Si cuesta encender o la moto tironea, revisa la bujía antes de tiempo."
+      }
     },
     "kit_arrastre": {
       "nombre": "Kit de arrastre",
-      "corto": "Kit arrastre"
+      "corto": "Kit arrastre",
+      "consejos": {
+        "c1": "Cambia cadena, piñón y corona juntos; una cadena nueva en piñones gastados dura poco.",
+        "c2": "Si los dientes de la corona están en punta o en forma de gancho, toca cambio.",
+        "c3": "Si el tensor ya no tiene recorrido para ajustar la cadena, el kit llegó al final."
+      }
     },
     "otro": {
       "nombre": "Otro servicio",
@@ -186,7 +216,7 @@
     "actualizarKm": "Actualizar kilometraje",
     "resumen": "Resumen de estados",
     "mantenimientos": "Mantenimientos",
-    "tocaUno": "Toca uno para registrarlo",
+    "tocaUno": "Toca uno para ver detalles",
     "kmDeIntervalo": "{{recorridos}} km de {{intervalo}} km",
     "faltanKm": "Faltan {{km}} km"
   },
@@ -284,12 +314,34 @@
   "intervalos": {
     "titulo": "Intervalos de servicio",
     "porDefecto": "Valores por defecto",
-    "intro": "Cada cuántos kilómetros toca cada mantenimiento. Revisa el manual de tu moto.",
+    "intro": "Cada cuántos km toca cada mantenimiento, contados desde el último servicio que registraste (o desde el km con que registraste la moto), no desde 0 km. Revisa el manual de tu moto.",
     "avisarme": "Avisarme en amarillo al llegar al…",
-    "cada": "cada",
     "reducir": "Reducir {{nombre}}",
     "aumentar": "Aumentar {{nombre}}",
     "guardar": "Guardar intervalos",
-    "guardados": "Intervalos guardados. Las alertas se recalcularon."
+    "guardados": "Intervalos guardados. Las alertas se recalcularon.",
+    "proximo": "Próximo a los {{km}} km ({{base}} + {{intervalo}})",
+    "columnaMantenimiento": "Mantenimiento",
+    "columnaCada": "Cada"
+  },
+  "detalleMant": {
+    "faltan": "Faltan {{km}} km",
+    "tePasaste": "Te pasaste {{km}} km",
+    "llevasDesdeUltimo": "Has recorrido {{recorridos}} de {{intervalo}} km desde el último servicio",
+    "llevasDesdeRegistro": "Has recorrido {{recorridos}} de {{intervalo}} km desde que registraste la moto",
+    "comoSeCalcula": "Cómo se calcula",
+    "contamosDesde": "Contamos desde",
+    "origenUltimo": "Último servicio, {{fecha}}",
+    "origenRegistro": "Cuando registraste la moto",
+    "intervalo": "Intervalo",
+    "proximo": "Próximo servicio",
+    "tocaba": "Tocaba",
+    "enOdometro": "En el odómetro",
+    "hoy": "Tu moto hoy",
+    "sinRegistrosAyuda": "¿Ya lo hiciste antes? Regístralo con el kilometraje de ese día y la cuenta se corrige sola.",
+    "tenEnCuenta": "Ten en cuenta",
+    "registrar": "Registrar servicio",
+    "cambiarIntervalo": "Cambiar intervalo",
+    "cerrar": "Cerrar"
   }
 }

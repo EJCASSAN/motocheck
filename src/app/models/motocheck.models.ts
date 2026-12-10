@@ -46,6 +46,8 @@ export interface AlertaMantenimiento {
   kmRestantes: number;
   porcentajeUso: number;
   estado: EstadoAlerta;
+  kmBase: number;
+  fechaUltimoServicio: string | null;
 }
 
 export type PuntoChecklist = 'llantas' | 'aceite' | 'cadena' | 'frenos' | 'luces';

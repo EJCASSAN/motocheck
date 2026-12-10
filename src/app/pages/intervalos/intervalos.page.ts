@@ -1,5 +1,5 @@
 import type { OnInit } from '@angular/core';
-import { Component, inject } from '@angular/core';
+import { Component, Input, computed, inject } from '@angular/core';
 import { IonContent, IonIcon, NavController } from '@ionic/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
 
@@ -35,10 +35,25 @@ export class IntervalosPage implements OnInit {
   readonly minimo = INTERVALO_MINIMO_KM;
   readonly miles = miles;
 
+  @Input() desde?: string;
+
   config: ConfiguracionIntervalos = structuredClone(INTERVALOS_DEFAULT);
+  readonly kmBase = computed(
+    () =>
+      Object.fromEntries(this.storage.alertas().map((a) => [a.tipo, a.kmBase])) as Record<
+        TipoServicioPeriodico,
+        number
+      >,
+  );
 
   ngOnInit(): void {
     this.config = structuredClone(this.storage.intervalos());
+  }
+
+  proximo(tipo: TipoServicioPeriodico): { km: string; base: string; intervalo: string } {
+    const base = this.kmBase()[tipo];
+    const intervalo = this.config.intervalosKm[tipo];
+    return { km: miles(base + intervalo), base: miles(base), intervalo: miles(intervalo) };
   }
 
   cambiar(tipo: TipoServicioPeriodico, direccion: 1 | -1): void {

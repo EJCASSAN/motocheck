@@ -29,27 +29,57 @@
   "servicio": {
     "aceite": {
       "nombre": "Engine oil",
-      "corto": "Oil"
+      "corto": "Oil",
+      "consejos": {
+        "c1": "Check the level with the bike upright and the engine cold. It should sit between MIN and MAX.",
+        "c2": "Use the viscosity and grade your manual lists.",
+        "c3": "Check if the oil filter is due too. Many manuals ask for a new one at every change or every second change."
+      }
     },
     "cadena": {
       "nombre": "Chain tension",
-      "corto": "Chain"
+      "corto": "Chain",
+      "consejos": {
+        "c1": "Measure the slack at the middle of the lower run. Your manual gives the right range.",
+        "c2": "Clean and lube the chain every 500 to 700 km, and after riding in the rain.",
+        "c3": "Stiff links or pointed teeth mean you should check the whole drive kit."
+      }
     },
     "frenos": {
       "nombre": "Brake pads",
-      "corto": "Brakes"
+      "corto": "Brakes",
+      "consejos": {
+        "c1": "Replace the pads when less than 2 mm of material is left.",
+        "c2": "If the lever or pedal feels spongy, check the brake fluid.",
+        "c3": "New pads need about 200 km to bed in, so brake gently at first."
+      }
     },
     "filtros": {
       "nombre": "Air filter",
-      "corto": "Filters"
+      "corto": "Filters",
+      "consejos": {
+        "c1": "Dusty roads or lots of city riding? Check it sooner.",
+        "c2": "A dirty filter raises fuel use and costs the engine power.",
+        "c3": "Foam filters get washed and re-oiled. Paper filters get replaced."
+      }
     },
     "bujias": {
       "nombre": "Spark plugs",
-      "corto": "Plugs"
+      "corto": "Plugs",
+      "consejos": {
+        "c1": "Change it with the engine cold and tighten it to the torque in your manual.",
+        "c2": "Use the exact plug your manual lists (heat range and gap).",
+        "c3": "Hard starting or jerky running can mean a worn plug, so check it early."
+      }
     },
     "kit_arrastre": {
       "nombre": "Drive kit",
-      "corto": "Drive kit"
+      "corto": "Drive kit",
+      "consejos": {
+        "c1": "Replace chain and both sprockets together. A new chain on worn sprockets wears out fast.",
+        "c2": "Pointed or hooked teeth on the rear sprocket mean it's time.",
+        "c3": "When the adjuster has no travel left to tighten the chain, the kit is done."
+      }
     },
     "otro": {
       "nombre": "Other service",
@@ -186,7 +216,7 @@
     "actualizarKm": "Update odometer",
     "resumen": "Status summary",
     "mantenimientos": "Maintenance",
-    "tocaUno": "Tap one to log it",
+    "tocaUno": "Tap one for details",
     "kmDeIntervalo": "{{recorridos}} km of {{intervalo}} km",
     "faltanKm": "{{km}} km left"
   },
@@ -284,12 +314,34 @@
   "intervalos": {
     "titulo": "Service intervals",
     "porDefecto": "Default values",
-    "intro": "How many km between services. Check your bike's manual.",
+    "intro": "How many km between services, counted from the last service you logged (or from the km you entered when you added the bike), not from 0 km. Check your bike's manual.",
     "avisarme": "Warn me in yellow when I reach…",
-    "cada": "every",
     "reducir": "Decrease {{nombre}}",
     "aumentar": "Increase {{nombre}}",
     "guardar": "Save intervals",
-    "guardados": "Intervals saved. Alerts were recalculated."
+    "guardados": "Intervals saved. Alerts were recalculated.",
+    "proximo": "Next at {{km}} km ({{base}} + {{intervalo}})",
+    "columnaMantenimiento": "Service",
+    "columnaCada": "Every"
+  },
+  "detalleMant": {
+    "faltan": "{{km}} km left",
+    "tePasaste": "{{km}} km overdue",
+    "llevasDesdeUltimo": "{{recorridos}} of {{intervalo}} km ridden since the last service",
+    "llevasDesdeRegistro": "{{recorridos}} of {{intervalo}} km ridden since you added the bike",
+    "comoSeCalcula": "How it is worked out",
+    "contamosDesde": "Counting from",
+    "origenUltimo": "Last service, {{fecha}}",
+    "origenRegistro": "When you added the bike",
+    "intervalo": "Interval",
+    "proximo": "Next service",
+    "tocaba": "Was due",
+    "enOdometro": "On the odometer",
+    "hoy": "Your bike today",
+    "sinRegistrosAyuda": "Done it before? Log it with the odometer reading from that day and the count fixes itself.",
+    "tenEnCuenta": "Keep in mind",
+    "registrar": "Log service",
+    "cambiarIntervalo": "Change interval",
+    "cerrar": "Close"
   }
 }

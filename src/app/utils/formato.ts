@@ -48,8 +48,8 @@ export function fechaLarga(fecha: string): string {
   );
 }
 
-export function fechaCorta(iso: string): string {
-  const d = new Date(iso);
+export function fechaCorta(fecha: string): string {
+  const d = fecha.length === 10 ? fechaLocal(fecha) : new Date(fecha);
   if (!esFechaValida(d)) return t('fechas.sinFecha');
   return d.toLocaleDateString(localeActual(), { day: 'numeric', month: 'short', year: 'numeric' });
 }

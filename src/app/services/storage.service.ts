@@ -36,11 +36,11 @@ export function calcularAlertas(
 
   return TIPOS_PERIODICOS.map((tipo) => {
     const intervaloKm = config.intervalosKm[tipo];
-    const kmUltimoServicio = mantenimientos
+    const ultimo = mantenimientos
       .filter((m) => m.tipo === tipo)
-      .reduce((max, m) => Math.max(max, m.kilometraje), -1);
+      .reduce<RegistroMantenimiento | null>((max, m) => (!max || m.kilometraje > max.kilometraje ? m : max), null);
 
-    const kmBase = kmUltimoServicio >= 0 ? kmUltimoServicio : perfil.kilometrajeInicial;
+    const kmBase = ultimo ? ultimo.kilometraje : perfil.kilometrajeInicial;
     const kmRecorridos = Math.max(0, perfil.kilometrajeActual - kmBase);
     const porcentajeUso = Math.round((kmRecorridos / intervaloKm) * 100);
 
@@ -55,6 +55,8 @@ export function calcularAlertas(
       kmRestantes: intervaloKm - kmRecorridos,
       porcentajeUso,
       estado,
+      kmBase,
+      fechaUltimoServicio: ultimo?.fecha ?? null,
     };
   }).sort((a, b) => ORDEN_URGENCIA[a.estado] - ORDEN_URGENCIA[b.estado] || b.porcentajeUso - a.porcentajeUso);
 }

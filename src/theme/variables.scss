@@ -367,6 +367,9 @@ textarea.mc-input {
   --estado: var(--mc-warning);
   --estado-bg: var(--mc-warning-bg);
 }
+.mc-card.estado-vencido {
+  border-color: #3a2226;
+}
 .estado-optimo {
   --estado: var(--mc-success);
   --estado-bg: var(--mc-success-bg);

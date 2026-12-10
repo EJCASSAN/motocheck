@@ -28,6 +28,10 @@ export function etiquetaCorta(tipo: TipoMantenimiento): string {
   return t(`servicio.${tipo}.corto`);
 }
 
+export function consejosServicio(tipo: TipoServicioPeriodico): string[] {
+  return ['c1', 'c2', 'c3'].map((c) => t(`servicio.${tipo}.consejos.${c}`));
+}
+
 export function textoPunto(id: PuntoChecklist, campo: 'nombre' | 'ayuda' | 'recomendacion'): string {
   return t(`checklist.puntos.${id}.${campo}`);
 }

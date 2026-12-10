@@ -1,6 +1,6 @@
 import { usarIdioma } from '../i18n/testing';
 
-import { diaMesCorto, fechaLarga, formatoPlaca, haceCuanto, mesAnio, miles } from './formato';
+import { diaMesCorto, fechaCorta, fechaLarga, formatoPlaca, haceCuanto, mesAnio, miles } from './formato';
 
 describe('formato', () => {
   beforeEach(() => usarIdioma('es'));
@@ -33,6 +33,13 @@ describe('formato', () => {
     expect(diaMesCorto('2026-10-15')).toBe('Oct 15');
     expect(fechaLarga('2026-10-15')).toBe('Thursday, October 15, 2026');
     expect(mesAnio('')).toBe('No date');
+  });
+
+  it('muestra la fecha de un servicio sin correrse un día', () => {
+    expect(fechaCorta('2026-09-12')).toBe('12 de sept de 2026');
+    usarIdioma('en');
+    expect(fechaCorta('2026-09-12')).toBe('Sep 12, 2026');
+    expect(fechaCorta('')).toBe('No date');
   });
 
   it('dice hace cuánto en cada idioma', () => {

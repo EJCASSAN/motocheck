@@ -48,7 +48,7 @@ export class InicioPage {
     void this.modales.actualizarKilometraje();
   }
 
-  registrar(a: AlertaMantenimiento): void {
-    void this.modales.nuevoServicio(a.tipo);
+  verDetalle(a: AlertaMantenimiento): void {
+    void this.modales.detalleMantenimiento(a.tipo);
   }
 }

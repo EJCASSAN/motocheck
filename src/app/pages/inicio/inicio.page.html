@@ -56,7 +56,7 @@
       </div>
 
       @for (a of alertas(); track a.tipo) {
-      <button type="button" class="mc-card item" [class]="'estado-' + a.estado" (click)="registrar(a)">
+      <button type="button" class="mc-card item" [class]="'estado-' + a.estado" (click)="verDetalle(a)">
         <div class="fila">
           <div class="mc-tile-icon"><ion-icon [name]="iconos[a.tipo]" aria-hidden="true"></ion-icon></div>
           <div class="texto">

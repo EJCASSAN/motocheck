@@ -51,6 +51,34 @@ describe('calcularAlertas (RF05)', () => {
     expect(alertas.find((a) => a.tipo === 'bujias')?.kmRecorridos).toBe(9250);
   });
 
+  it('indica desde dónde cuenta y a qué km toca el próximo servicio', () => {
+    const registrada = { ...perfil, kilometrajeInicial: 5000, kilometrajeActual: 5000 };
+    const aceite = calcularAlertas(registrada, [], INTERVALOS_DEFAULT).find((a) => a.tipo === 'aceite');
+    expect(aceite?.kmBase).toBe(5000);
+    expect(aceite?.kmRestantes).toBe(3000);
+    expect(aceite?.fechaUltimoServicio).toBeNull();
+  });
+
+  it('toma el servicio de mayor km como último, con su fecha', () => {
+    const anterior = { ...servicio('aceite', 28000), fecha: '2026-03-02' };
+    const reciente = { ...servicio('aceite', 31000), fecha: '2026-09-12' };
+    const aceite = calcularAlertas(perfil, [reciente, anterior], INTERVALOS_DEFAULT).find((a) => a.tipo === 'aceite');
+    expect(aceite?.fechaUltimoServicio).toBe('2026-09-12');
+    expect(aceite?.kmBase).toBe(31000);
+    expect(aceite?.estado).toBe('vencido');
+    expect(aceite?.kmRestantes).toBe(-250);
+  });
+
+  it('no da km pasados cuando el redondeo marca vencido con km por recorrer', () => {
+    const aceite = calcularAlertas(
+      { ...perfil, kilometrajeActual: 33990 },
+      [servicio('aceite', 31000)],
+      INTERVALOS_DEFAULT,
+    ).find((a) => a.tipo === 'aceite');
+    expect(aceite?.estado).toBe('vencido');
+    expect(aceite?.kmRestantes).toBe(10);
+  });
+
   it('respeta el umbral de aviso configurado', () => {
     const config = { ...INTERVALOS_DEFAULT, umbralAmarillo: 90 as const };
     const cadena = calcularAlertas(perfil, [servicio('cadena', 30400)], config).find((a) => a.tipo === 'cadena');

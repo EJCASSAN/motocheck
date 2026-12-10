@@ -37,8 +37,9 @@ header p {
 
   li {
     min-height: 60px;
-    padding: 8px 10px 8px 14px;
+    padding: 10px 10px 10px 14px;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
 
@@ -51,14 +52,29 @@ header p {
 .nombre {
   flex: 1;
   min-width: 0;
-  display: flex;
-  flex-direction: column;
   font-size: 15px;
   font-weight: 600;
+}
 
-  small {
-    font-weight: 400;
-    font-size: 12px;
+.proximo {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.encabezado {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 14px;
+  margin-bottom: -8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mc-subtle);
+
+  .columna-cada {
+    width: 92px;
+    margin-right: 46px;
+    text-align: center;
   }
 }
 

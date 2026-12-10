@@ -1,0 +1,97 @@
+<ion-content>
+  <div class="mc-sheet-header">
+    <button type="button" class="mc-back" (click)="cerrar()">{{ 'detalleMant.cerrar' | transloco }}</button>
+    <h1 id="mant-title">{{ nombre() }}</h1>
+    <span></span>
+  </div>
+
+  @if (alerta(); as a) {
+    <section class="mc-page" aria-labelledby="mant-title">
+      <div class="mc-card estado" [class]="'estado-' + a.estado">
+        <div class="mc-row-between">
+          <div class="mc-tile-icon"><ion-icon [name]="icono()" aria-hidden="true"></ion-icon></div>
+          <span class="mc-badge">{{ 'estado.' + a.estado | transloco }}</span>
+        </div>
+        <span class="mc-display cifra">
+          @if (a.kmRestantes < 0) {
+            {{ 'detalleMant.tePasaste' | transloco: { km: miles(-a.kmRestantes) } }}
+          } @else {
+            {{ 'detalleMant.faltan' | transloco: { km: miles(a.kmRestantes) } }}
+          }
+        </span>
+        <div class="mc-bar" role="progressbar" [attr.aria-valuenow]="barra()" aria-valuemin="0" aria-valuemax="100">
+          <div [style.width.%]="barra()"></div>
+        </div>
+        <span class="mc-muted">{{ llevas() }}</span>
+      </div>
+
+      <section class="calculo" aria-labelledby="calculo-title">
+        <h2 id="calculo-title" class="mc-section">{{ 'detalleMant.comoSeCalcula' | transloco }}</h2>
+        <dl class="mc-card">
+          <div class="paso">
+            <dt>
+              <span class="signo" aria-hidden="true"></span>
+              <span class="etiqueta">
+                {{ 'detalleMant.contamosDesde' | transloco }}
+                <small class="mc-muted">{{ origen() }}</small>
+              </span>
+            </dt>
+            <dd class="mc-display">{{ miles(a.kmBase) }} km</dd>
+          </div>
+          <div class="paso">
+            <dt>
+              <span class="signo" aria-hidden="true">+</span>
+              <span class="etiqueta">{{ 'detalleMant.intervalo' | transloco }}</span>
+            </dt>
+            <dd class="mc-display">{{ miles(a.intervaloKm) }} km</dd>
+          </div>
+          <div class="paso total">
+            <dt>
+              <span class="signo" aria-hidden="true">=</span>
+              <span class="etiqueta">
+                {{ (a.kmRestantes < 0 ? 'detalleMant.tocaba' : 'detalleMant.proximo') | transloco }}
+                <small class="mc-muted">{{ 'detalleMant.enOdometro' | transloco }}</small>
+              </span>
+            </dt>
+            <dd class="mc-display">{{ miles(a.kmBase + a.intervaloKm) }} km</dd>
+          </div>
+          @if (perfil(); as p) {
+            <div class="paso hoy">
+              <dt>
+                <span class="signo" aria-hidden="true"></span>
+                <span class="etiqueta">{{ 'detalleMant.hoy' | transloco }}</span>
+              </dt>
+              <dd class="mc-display">{{ miles(p.kilometrajeActual) }} km</dd>
+            </div>
+          }
+        </dl>
+        @if (!a.fechaUltimoServicio) {
+          <p class="ayuda">
+            <ion-icon name="information-circle-outline" aria-hidden="true"></ion-icon>
+            <span>{{ 'detalleMant.sinRegistrosAyuda' | transloco }}</span>
+          </p>
+        }
+      </section>
+
+      <section class="consejos" aria-labelledby="consejos-title">
+        <h2 id="consejos-title" class="mc-section">{{ 'detalleMant.tenEnCuenta' | transloco }}</h2>
+        <ul>
+          @for (c of consejos(); track $index) {
+            <li>{{ c }}</li>
+          }
+        </ul>
+      </section>
+
+      <div class="acciones">
+        <button type="button" class="mc-btn primary" (click)="registrar()">
+          <ion-icon name="add-outline" aria-hidden="true"></ion-icon>
+          {{ 'detalleMant.registrar' | transloco }}
+        </button>
+        <button type="button" class="mc-btn secondary" (click)="cambiarIntervalo()">
+          <ion-icon name="options-outline" aria-hidden="true"></ion-icon>
+          {{ 'detalleMant.cambiarIntervalo' | transloco }}
+        </button>
+      </div>
+    </section>
+  }
+</ion-content>
